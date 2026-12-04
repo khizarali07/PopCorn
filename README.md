@@ -16,12 +16,12 @@ The app uses a Vercel API function to call OMDb over HTTPS.
 1. Create an OMDb API key.
 2. Install the project dependencies with npm install.
 3. Install the Vercel CLI if it is not already available.
-4. Put OMDB_API_KEY=your_key in the root .env.local file. The project ignores this file so the key stays out of Git.
+4. Copy `.env.example` to `.env.local` and set OMDB_API_KEY to a newly issued key. The project ignores this file so the key stays out of Git.
 5. Run the project with vercel dev.
 
 ## Deploy
 
-Deploy this repository to Vercel and add OMDB_API_KEY to the project's server environment variables. The Vercel Hobby plan is free for personal, noncommercial use. GitHub Pages is not suitable for this version because it cannot run the server-side API function.
+Deploy this repository to Vercel and add OMDB_API_KEY to the project's server environment variables. The `vercel.json` file sets the Create React App build output; `/api/movies` is served by the server function. GitHub Pages cannot run that server-side API function.
 
 The OMDb key that was previously in the React source has been exposed. Replace it before deploying. Do not put the replacement key in frontend code; browser bundles are public.
 
