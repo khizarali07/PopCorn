@@ -1,23 +1,30 @@
-﻿# usePopcorn (Course project)
+# usePopcorn
 
-A lightweight movie search & watchlist demo showcasing fetching, controlled inputs and list management in React.
+usePopcorn is a React movie search and watchlist app. Search OMDb, open a movie to read its details, rate it, and save it to a watchlist kept in the browser.
 
-## Key features
+## Features
 
-- Search movies (mock / API)
-- Add to watchlist and manage entries
-- Simple routing for details/watchlist
-
-## Tech
-
-- React (Create React App)
-- CSS for layout and styling
+- Search after entering at least three characters.
+- View a movie's plot, cast, director, genre, runtime, and IMDb rating.
+- Rate movies and keep a watched list in local storage.
+- See watchlist statistics and remove saved movies.
 
 ## Run locally
 
-1. Install dependencies: `npm install`
-2. Start dev server: `npm start`
+The app uses a Vercel API function to call OMDb over HTTPS.
+
+1. Create an OMDb API key.
+2. Install the project dependencies with npm install.
+3. Install the Vercel CLI if it is not already available.
+4. Put OMDB_API_KEY=your_key in the root .env.local file. The project ignores this file so the key stays out of Git.
+5. Run the project with vercel dev.
+
+## Deploy
+
+Deploy this repository to Vercel and add OMDB_API_KEY to the project's server environment variables. The Vercel Hobby plan is free for personal, noncommercial use. GitHub Pages is not suitable for this version because it cannot run the server-side API function.
+
+The OMDb key that was previously in the React source has been exposed. Replace it before deploying. Do not put the replacement key in frontend code; browser bundles are public.
 
 ## Notes
 
-- If the project uses an external movie API, ensure you have an API key and update the fetch calls accordingly.
+The watched list stays in the current browser's local storage. It is not synced between devices or accounts.

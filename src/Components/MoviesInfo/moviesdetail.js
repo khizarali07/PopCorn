@@ -4,7 +4,6 @@ import StarRating from "../StarRating";
 
 import Loader from "../loader";
 
-import { KEY } from "../../App";
 
 export default function MovieDetails({
   selectedId,
@@ -14,6 +13,7 @@ export default function MovieDetails({
 }) {
   const [movie, setMovie] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
   const [userRating, setUserRating] = useState("");
 
   const countRef = useRef(0);
@@ -54,7 +54,7 @@ export default function MovieDetails({
       year,
       poster,
       imdbRating: Number(imdbRating),
-      runtime: Number(runtime.split(" ").at(0)),
+      runtime: Number.parseInt(runtime, 10) || 0,
       userRating,
       countRatingDecisions: countRef.current,
     };
@@ -67,16 +67,29 @@ export default function MovieDetails({
 
   useEffect(
     function () {
+      const controller = new AbortController();
+
       async function getMovieDetails() {
         setIsLoading(true);
-        const res = await fetch(
-          `http://www.omdbapi.com/?apikey=${KEY}&i=${selectedId}`
-        );
-        const data = await res.json();
-        setMovie(data);
-        setIsLoading(false);
+        setError("");
+        try {
+          const res = await fetch("/api/movies?i=" + encodeURIComponent(selectedId), {
+            signal: controller.signal,
+          });
+          const data = await res.json();
+          if (!res.ok || data.Response === "False") {
+            throw new Error(data.Error || "Could not load movie details.");
+          }
+          setMovie(data);
+        } catch (err) {
+          if (err.name !== "AbortError") setError(err.message);
+        } finally {
+          if (!controller.signal.aborted) setIsLoading(false);
+        }
       }
       getMovieDetails();
+
+      return () => controller.abort();
     },
     [selectedId]
   );
@@ -97,13 +110,15 @@ export default function MovieDetails({
     <div className="details">
       {isLoading ? (
         <Loader />
+      ) : error ? (
+        <p className="error">{error}</p>
       ) : (
         <>
           <header>
             <button className="btn-back" onClick={onCloseMovie}>
               &larr;
             </button>
-            <img src={poster} alt={`Poster of ${movie} movie`} />
+            <img src={poster} alt={`Poster of ${title || "the selected"} movie`} />
             <div className="details-overview">
               <h2>{title}</h2>
               <p>

@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
 
-const KEY = "25d4b7a1";
-
 export function useMovies(query) {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -16,18 +14,14 @@ export function useMovies(query) {
           setIsLoading(true);
           setError("");
 
-          const res = await fetch(
-            `http://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
-            { signal: controller.signal }
-          );
-
-          if (!res.ok)
-            throw new Error("Something went wrong with fetching movies");
-
+          const res = await fetch(`/api/movies?s=${encodeURIComponent(query)}`, {
+            signal: controller.signal,
+          });
           const data = await res.json();
+          if (!res.ok) throw new Error(data.Error || "Could not search movies.");
           if (data.Response === "False") throw new Error("Movie not found");
 
-          setMovies(data.Search);
+          setMovies(data.Search || []);
           setError("");
         } catch (err) {
           if (err.name !== "AbortError") {
