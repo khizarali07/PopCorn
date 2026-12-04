@@ -21,9 +21,9 @@ The app uses a Vercel API function to call OMDb over HTTPS.
 
 ## Deploy
 
-Deploy this repository to Vercel and add OMDB_API_KEY to the project's server environment variables. The `vercel.json` file sets the Create React App build output; `/api/movies` is served by the server function. GitHub Pages cannot run that server-side API function.
+Production site: [usePopcorn on Vercel](https://popcorn-flax-three.vercel.app). The project is connected to this GitHub repository. Its server-only `OMDB_API_KEY` is set in Vercel; a live search for Batman returned movie results. The `vercel.json` file sets the Create React App build output; `/api/movies` is served by the server function. GitHub Pages cannot run that server-side API function.
 
-The OMDb key that was previously in the React source has been exposed. Replace it before deploying. Do not put the replacement key in frontend code; browser bundles are public.
+Keep the OMDb key in Vercel Environment Variables or local `.env.local`. Do not put it in React source; browser bundles are public.
 
 ## Notes
 
